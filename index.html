@@ -242,7 +242,7 @@ footer strong{display:block;font-family:var(--f-display);font-size:1.2rem;color:
       </div>
 
       <div class="video" id="video">
-        <video id="vclase" src="video/clase.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+        <video id="vclase" src="video/clase.mp4" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
         <button class="sound" id="sound" type="button" aria-label="Activar sonido" hidden>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
         </button>
@@ -420,9 +420,10 @@ footer strong{display:block;font-family:var(--f-display);font-size:1.2rem;color:
   
   var vid=document.getElementById('vclase'),snd=document.getElementById('sound');
   snd.hidden=false;
-  var p=vid.play();if(p&&p.catch)p.catch(function(){});
+  var started=false;
+  setTimeout(function(){started=true;var p=vid.play();if(p&&p.catch)p.catch(function(){})},5000);
   var ev=['pointerdown','touchend','click','keydown','scroll','wheel'];
-  function unmute(){ev.forEach(function(n){document.removeEventListener(n,unmute,true)});vid.muted=false;vid.volume=1;var q=vid.play();if(q&&q.catch)q.catch(function(){});snd.hidden=true}
+  function unmute(){ev.forEach(function(n){document.removeEventListener(n,unmute,true)});vid.muted=false;vid.volume=1;if(started){var q=vid.play();if(q&&q.catch)q.catch(function(){})}snd.hidden=true}
   ev.forEach(function(n){document.addEventListener(n,unmute,true)});
 })();
 
